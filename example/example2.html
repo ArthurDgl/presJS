@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PresJS Example 2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+</body>
+
+<script src="../src/pres.js"></script>
+<script>
+const pres = new Presentation();
+pres.setBackground('#404040');
+
+const globalSlide = pres.createViewport(new Vector2(0, 0), 0, 1);
+const title = new TextElement(globalSlide, new Vector2(0, 0), "THIS IS AN EXAMPLE TITLE", '2em');
+title.setPositionMode(PositionMode.TOP_CENTER);
+
+const slides = [];
+
+const positions = [new Vector2(-0.25, -0.25), new Vector2(-0.25, 0.25), new Vector2(0.25, -0.25), new Vector2(0.25, 0.25)];
+const scale = new Vector2(window.innerWidth, window.innerHeight);
+positions.forEach((pos, i) => {
+    pos.multiplyEach(scale);
+    const newSlide = pres.createViewport(pos, 0, 0.45);
+    newSlide.setBackground('#3A3A3A');
+
+    const pageNumber = new TextElement(newSlide, new Vector2(0, 0), "" + (i + 1), '1em');
+    pageNumber.setPositionMode(PositionMode.BOTTOM_RIGHT);
+    pageNumber.textElement.style.margin = '1em';
+    pageNumber.setAppearanceMode(AppearanceMode.SELECTED_STAY);
+
+    const text = new TextElement(newSlide, new Vector2(0, 0), "THIS TEXT WASN'T VISIBLE BEFORE", '2em');
+    text.setAppearanceMode(i+1);
+
+    slides.push(newSlide);
+});
+
+new TextElement(slides[1], new Vector2(0, -50), "WHEN ON THIS SLIDE : CLICK TO REVEAL", '2em');
+new TextElement(slides[2], new Vector2(0, -50), "WHEN ON THIS SLIDE : CLICK TO REVEAL, IT STAYS AFTER", '2em');
+
+pres.setOrder([0, 1, 2, 0, 3, 4]);
+
+pres.start();
+</script>
